@@ -1,0 +1,8 @@
+{
+  "clangd.arguments": ["--query-driver=${env:HOME}/.local/xPacks/**/riscv-none-elf-gcc", "--compile-commands-dir=${workspaceFolder}"],
+  "files.associations": {
+    "*.S": "riscv",
+    "*.ld": "linkerscript"
+  },
+  "makefile.configureOnOpen": true
+}

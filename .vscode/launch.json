@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug (WCH OpenOCD + WCH-LinkE)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "serverpath": "${env:HOME}/.local/MRS_Toolchain/OpenOCD/bin/openocd",
+      "configFiles": ["${env:HOME}/.local/MRS_Toolchain/OpenOCD/bin/wch-riscv.cfg"],
+      "gdbPath": "${env:HOME}/.local/xPacks/xpack-riscv-none-elf-gcc-15.2.0-1/bin/riscv-none-elf-gdb",
+      "toolchainPrefix": "riscv-none-elf",
+      "executable": "${workspaceFolder}/build/hello.elf",
+      "cwd": "${workspaceFolder}",
+      "svdFile": "${workspaceFolder}/svd/ch32v30x.svd",
+      "preLaunchTask": "build",
+      "runToEntryPoint": "main",
+      // GDB's "load" fails with WCH's flash driver, so flash through OpenOCD instead.
+      "overrideLaunchCommands": [
+        "monitor halt",
+        "monitor program ${workspaceFolder}/build/hello.elf verify",
+        "monitor reset halt"
+      ],
+      "overrideRestartCommands": ["monitor reset halt"],
+      "overrideResetCommands": ["monitor reset halt"]
+    },
+    {
+      "name": "Attach (no flash, no reset)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "openocd",
+      "serverpath": "${env:HOME}/.local/MRS_Toolchain/OpenOCD/bin/openocd",
+      "configFiles": ["${env:HOME}/.local/MRS_Toolchain/OpenOCD/bin/wch-riscv.cfg"],
+      "gdbPath": "${env:HOME}/.local/xPacks/xpack-riscv-none-elf-gcc-15.2.0-1/bin/riscv-none-elf-gdb",
+      "toolchainPrefix": "riscv-none-elf",
+      "executable": "${workspaceFolder}/build/hello.elf",
+      "cwd": "${workspaceFolder}",
+      "svdFile": "${workspaceFolder}/svd/ch32v30x.svd"
+    }
+  ]
+}

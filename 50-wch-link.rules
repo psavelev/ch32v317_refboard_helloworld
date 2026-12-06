@@ -1,0 +1,2 @@
+# WCH-Link / WCH-LinkE (all modes) and WCH ISP bootloader: allow non-root access
+SUBSYSTEM=="usb", ATTR{idVendor}=="1a86", MODE="0666"
